@@ -1,4 +1,4 @@
-# Stockwise
+# ![Stockwise — Inventory & demand forecasting](docs/stockwise.jpg)
 
 A single-store inventory and demand forecasting app built with Java 21, Spring Boot, Spring AI, PostgreSQL and React. The app tracks stock, shows sales history, forecasts the next 7 or 30 days and explains suggested orders.
 
