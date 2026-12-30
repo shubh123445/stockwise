@@ -1,0 +1,11 @@
+.codex/
+.env
+*.log
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+target/
+node_modules/
+dist/

@@ -1,0 +1,45 @@
+name: stockwise
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stockwise
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-stockwise-local}
+      POSTGRES_DB: stockwise
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - inventory:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockwise -d stockwise"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/stockwise
+      DB_PASSWORD: ${DB_PASSWORD:-stockwise-local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-demo1234}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:1b}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+  web:
+    build: ./frontend
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:80"
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    volumes:
+      - models:/root/.ollama
+volumes:
+  inventory:
+  models:
