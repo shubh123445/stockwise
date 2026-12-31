@@ -1,4 +1,4 @@
-package dev.stockwise;
+package dev.stockpilot;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 

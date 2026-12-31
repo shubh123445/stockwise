@@ -6,7 +6,7 @@ RUN mvn -B -ntp package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/target/stockwise-1.0.0.jar app.jar
+COPY --from=build /app/target/stockpilot-1.0.0.jar app.jar
 USER 10001
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","app.jar"]

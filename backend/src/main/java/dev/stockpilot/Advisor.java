@@ -1,4 +1,4 @@
-package dev.stockwise;
+package dev.stockpilot;
 
 import org.slf4j.*;
 import org.springframework.ai.chat.client.ChatClient;

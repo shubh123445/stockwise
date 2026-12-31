@@ -6,8 +6,8 @@
     <version>3.5.11</version>
     <relativePath/>
   </parent>
-  <groupId>dev.stockwise</groupId>
-  <artifactId>stockwise</artifactId>
+  <groupId>dev.stockpilot</groupId>
+  <artifactId>stockpilot</artifactId>
   <version>1.0.0</version>
   <properties>
     <java.version>21</java.version>

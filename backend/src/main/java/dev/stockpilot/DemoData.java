@@ -1,4 +1,4 @@
-package dev.stockwise;
+package dev.stockpilot;
 
 import org.springframework.boot.*;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

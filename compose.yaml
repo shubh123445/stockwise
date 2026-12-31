@@ -1,17 +1,17 @@
-name: stockwise
+name: stockpilot
 services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: stockwise
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-stockwise-local}
-      POSTGRES_DB: stockwise
+      POSTGRES_USER: ${DB_USER:-stockpilot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-stockpilot-local}
+      POSTGRES_DB: ${DB_NAME:-stockpilot}
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - inventory:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U stockwise -d stockwise"]
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -21,8 +21,9 @@ services:
       db:
         condition: service_healthy
     environment:
-      DB_URL: jdbc:postgresql://db:5432/stockwise
-      DB_PASSWORD: ${DB_PASSWORD:-stockwise-local}
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-stockpilot}
+      DB_USER: ${DB_USER:-stockpilot}
+      DB_PASSWORD: ${DB_PASSWORD:-stockpilot-local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-demo1234}
       SEED_DEMO: ${SEED_DEMO:-true}
       AI_ENABLED: ${AI_ENABLED:-true}

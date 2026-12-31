@@ -40,7 +40,7 @@ function Brand() {
       <i>
         <Boxes size={23} />
       </i>
-      Stockwise
+      StockPilot
     </div>
   );
 }

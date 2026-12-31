@@ -1,6 +1,12 @@
-# ![Stockwise — Inventory & demand forecasting](docs/stockwise.jpg)
+# ![StockPilot — Inventory & demand forecasting](docs/stockpilot.jpg)
 
 A single-store inventory and demand forecasting app built with Java 21, Spring Boot, Spring AI, PostgreSQL and React. The app tracks stock, shows sales history, forecasts the next 7 or 30 days and explains suggested orders.
+
+## Upgrading an existing installation
+
+For an existing Stockwise database, keep your original database and credentials. In IntelliJ, launch `dev.stockpilot.StockPilotApplication` with `DB_URL=jdbc:postgresql://localhost:5432/stockwise`, `DB_USER=stockwise` and your existing `DB_PASSWORD`. Adjust the host and port if needed.
+
+For Docker Compose, keep the existing volumes by setting `COMPOSE_PROJECT_NAME=stockwise`, `DB_NAME=stockwise`, `DB_USER=stockwise` and your previous `DB_PASSWORD` in the root `.env` before starting. Use your actual previous values if customized. New installations can skip this section.
 
 ## Run locally with Docker Desktop
 
@@ -11,9 +17,9 @@ docker compose up -d --build
 docker compose logs -f api
 ```
 
-Wait for `Started StockwiseApplication`. Press Ctrl+C to exit the log viewer. The services keep running. The first build downloads images, dependencies and fonts.
+Wait for `Started StockPilotApplication`. Press Ctrl+C to exit the log viewer. The services keep running. The first build downloads images, dependencies and fonts.
 
-- Open [Stockwise](http://localhost:5173) and sign in with **admin** and **demo1234**.
+- Open [StockPilot](http://localhost:5173) and sign in with **admin** and **demo1234**.
 - Open [Swagger UI](http://localhost:8080/swagger-ui/index.html) for the REST API.
 - Stop with `docker compose --profile ai down`. PostgreSQL data and downloaded models stay in named volumes.
 - Restart with `docker compose up -d` or `docker compose --profile ai up -d` if using Ollama.
@@ -29,7 +35,7 @@ docker compose --profile ai up -d
 docker compose exec ollama ollama pull llama3.2:1b
 ```
 
-Click **Studio headphones** under **Reorder alerts**. Look for **Spring AI · Ollama**. If the model is unavailable, Stockwise labels its response as calculated and shows the figures. The first request can take longer while the model loads. Retry after the model is ready. Use AI_ENABLED=false to skip model calls. If you set OLLAMA_MODEL in .env, pull that same model name.
+Click **Studio headphones** under **Reorder alerts**. Look for **Spring AI · Ollama**. If the model is unavailable, StockPilot labels its response as calculated and shows the figures. The first request can take longer while the model loads. Retry after the model is ready. Use AI_ENABLED=false to skip model calls. If you set OLLAMA_MODEL in .env, pull that same model name.
 
 ## Five-minute demo
 
@@ -37,7 +43,7 @@ Click **Studio headphones** under **Reorder alerts**. Look for **Spring AI · Ol
 2. Open **Record movement**, choose **Sale**, select Studio headphones and enter 2. Stock drops to 30 and the suggested order rises to 29. The forecast changes only after the UTC day closes.
 3. Record **Stock received** for 29 units. The product now has 59 units and leaves the 7-day reorder queue. Check both entries under **Activity**.
 4. Change to **Next 30 days** and compare the results. Under **Inventory**, add a product and edit its safety stock. A new product uses only its safety stock until it has sales history from a completed UTC day.
-5. Try selling more than the available quantity. Stockwise rejects the sale and leaves the balance unchanged.
+5. Try selling more than the available quantity. StockPilot rejects the sale and leaves the balance unchanged.
 
 ## Run from source in IntelliJ or a terminal
 
@@ -46,11 +52,11 @@ Use a full JDK 21, Maven 3.9+, Node.js 22.12+ with npm, and PostgreSQL 16. Stop 
 1. Start only PostgreSQL with `docker compose up -d db`. Alternatively, connect to a local PostgreSQL server as a database administrator and run the following once, outside an explicit transaction.
 
 ```sql
-CREATE USER stockwise WITH PASSWORD 'stockwise-local';
-CREATE DATABASE stockwise OWNER stockwise;
+CREATE USER stockpilot WITH PASSWORD 'stockpilot-local';
+CREATE DATABASE stockpilot OWNER stockpilot;
 ```
 
-2. In the first terminal, run the backend. Flyway creates the tables automatically. IntelliJ users can open backend/pom.xml, choose JDK 21 and run StockwiseApplication.
+2. In the first terminal, run the backend. Flyway creates the tables automatically. IntelliJ users can open backend/pom.xml, choose JDK 21 and run StockPilotApplication.
 
 ```sh
 cd backend
@@ -67,7 +73,7 @@ npm run dev
 
 4. Visit http://localhost:5173. Vite proxies /api to 127.0.0.1:8080. To enable local AI, install Ollama, start its server and run `ollama pull llama3.2:1b`. The backend defaults to http://localhost:11434 outside Docker.
 
-For a custom setup, set DB_URL, DB_USER, DB_PASSWORD, ADMIN_PASSWORD, AI_ENABLED, OLLAMA_MODEL, OLLAMA_URL or SEED_DEMO in the backend process environment or IntelliJ run configuration. Compose reads .env automatically. Running Java directly uses the process environment. With a nonstandard host database port, use a URL such as jdbc:postgresql://localhost:5433/stockwise.
+For a custom setup, set DB_URL, DB_USER, DB_PASSWORD, ADMIN_PASSWORD, AI_ENABLED, OLLAMA_MODEL, OLLAMA_URL or SEED_DEMO in the backend process environment or IntelliJ run configuration. Compose reads .env automatically. Running Java directly uses the process environment. With a nonstandard host database port, use a URL such as jdbc:postgresql://localhost:5433/stockpilot.
 
 ## How it works
 
@@ -93,16 +99,16 @@ In Swagger, execute POST /api/login with `{"username":"admin","password":"demo12
 | POST /api/products/{id}/movements | Record a SALE or RECEIPT with positive integer quantity |
 | POST /api/products/{id}/advice?horizon=7 | Explain the suggested order |
 
-From backend, run `mvn test` for the four forecast tests. To include the concurrent-sale test, use a separate disposable database owned by stockwise. This test writes rows, snapshots and an archived product. Create the database with `CREATE DATABASE stockwise_test OWNER stockwise;` and run in PowerShell from backend.
+From backend, run `mvn test` for the four forecast tests. To include the concurrent-sale test, use a separate disposable database owned by stockpilot. This test writes rows, snapshots and an archived product. Create the database with `CREATE DATABASE stockpilot_test OWNER stockpilot;` and run in PowerShell from backend.
 
 ```powershell
-$env:DB_URL="jdbc:postgresql://localhost:5432/stockwise_test"
+$env:DB_URL="jdbc:postgresql://localhost:5432/stockpilot_test"
 $env:RUN_DB_TESTS="true"
 mvn test
 Remove-Item Env:RUN_DB_TESTS, Env:DB_URL
 ```
 
-On macOS or Linux, use `DB_URL=jdbc:postgresql://localhost:5432/stockwise_test RUN_DB_TESTS=true mvn test`. From frontend, run `npm test` and `npm run build`.
+On macOS or Linux, use `DB_URL=jdbc:postgresql://localhost:5432/stockpilot_test RUN_DB_TESTS=true mvn test`. From frontend, run `npm test` and `npm run build`.
 
 ## Troubleshooting
 

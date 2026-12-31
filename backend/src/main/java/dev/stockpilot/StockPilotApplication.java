@@ -1,4 +1,4 @@
-package dev.stockwise;
+package dev.stockpilot;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,9 +9,9 @@ import java.time.Clock;
 
 @SpringBootApplication
 @EnableScheduling
-public class StockwiseApplication {
+public class StockPilotApplication {
     public static void main(String[] args) {
-        SpringApplication.run(StockwiseApplication.class, args);
+        SpringApplication.run(StockPilotApplication.class, args);
     }
 
     @Bean

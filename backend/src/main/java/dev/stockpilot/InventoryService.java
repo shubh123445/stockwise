@@ -1,4 +1,4 @@
-package dev.stockwise;
+package dev.stockpilot;
 
 import jakarta.validation.constraints.*;
 

@@ -1,4 +1,4 @@
-package dev.stockwise;
+package dev.stockpilot;
 
 record Forecast(int historyDays, long sold, long demand, long reorder, String status) {
     static Forecast calculate(int days, long sold, int stock, int safety, int horizon) {
